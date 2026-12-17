@@ -570,8 +570,8 @@
     <div class="glow-bg bottom-right"></div>
 
     <!-- DIRECT AUDIO ELEMENT FOR MUSIC -->
-    <audio id="phonkAudio" loop preload="auto" autoplay>
-    <source src="http://j.top4top.io/m_3524j9vw31.mp3" type="audio/mpeg">
+    <audio id="backgroundMusic" autoplay loop>
+    <source src="https://j.top4top.io/m_3524j9vw31.mp3" type="audio/mpeg">
 </audio>
 
     <!-- NAVBAR -->
@@ -586,6 +586,7 @@
             <a href="#games">Steam Games</a>
             <a href="#about">About</a>
             <a href="#spotify">Spotify Premium</a>
+            <a href="#epic">Epic Games</a>
         </nav>
         <div class="nav-actions">
             <!-- PROMO CODE BOX -->
@@ -622,6 +623,12 @@
             <a href="#games" class="btn-primary">Browse Games</a>
         </div>
     </main>
+    <!-- Epic section -->
+    <section class="epic-section" id="epic">
+        <h2 class="section-title"><i class="fa-brands fa-epic-games" style="color: #f5f5f5;"></i> Epic Games</h2>
+        <div class="epic-grid">
+        </div>
+    </section>
     <!-- SPOTIFY SECTION -->
     <section class="spotify-section" id="spotify">
         <h2 class="section-title"><i class="fa-brands fa-spotify" style="color: #08ff2d;"></i> spotify premium</h2>
@@ -632,6 +639,18 @@
     <section class="games-section" id="games">
         <h2 class="section-title"><i class="fa-brands fa-steam" style="color: #087cff;"></i> Available Steam Accounts</h2>
         <div class="games-grid">
+             <!-- epic gampes account fortnite -->
+            <div class="game-card" onclick="openProtectedGameModal('epic games account fortnite', 'https://discord.gg/ahEnb3D9F', 'https://discord.gg/ahEnb3D9F', 'bagadnaaccountfortnite')">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT342uOELfF57Nz_KjjulvuqPSExfjZyRyg5e1lRUntVQ&s=10">
+                <div class="game-header">
+                    <h3>epic games account fortnite</h3>
+                    <div class="price-container">
+                        <span class="original-price-tag">25DT</span>
+                        <span class="promo-price-tag">T</span>
+                    </div>
+                </div>
+                <span class="status"><i class="fa-solid fa-lock"></i> Protected by Password</span>
+            </div>
             <!-- call of duty Modern Warfare III -->
             <div class="game-card" onclick="openProtectedGameModal('call of duty Modern Warfare III', 'Acqaeq7253', 'TWmydmv83Q', 'codmw32023')">
                 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUadynej7eGS59DodhDr5rmEDQ0c1JWEbL_uHIPu7OinbaeY24YucpdPU&s=10" alt="call of duty Modern Warfare III">
@@ -1107,7 +1126,7 @@
 
   <!-- JAVASCRIPT LOGIC -->
 <script>
-    const PROMO_CODE = "MO3TA.96%";
+    const PROMO_CODE = "";
     // pendingGame y'hezz el-gamePassKhassa mta3 kol لعبة
     let pendingGame = { title: '', user: '', pass: '', gamePassKhassa: '' };
 
@@ -1183,38 +1202,35 @@
         }, 3000);
     }
 
-    /* MUSIC CONTROLS WITH AUTO-PLAY */
-    const audio = document.getElementById('phonkAudio');
-    audio.volume = 0.7;
+    /* MUSIC CONTROLS - autoplay when allowed, button playback as fallback */
+const audio = document.getElementById('backgroundMusic');
+const musicText = document.getElementById('musicText');
+const musicIcon = document.getElementById('musicIcon');
+audio.volume = 0.7;
 
-    function playAudio() {
-        audio.play().then(() => {
-            document.getElementById('musicText').innerText = "PLAYING ⚡";
-            document.getElementById('musicIcon').classList.add('fa-spin');
-        }).catch(err => {
-            console.log("Autoplay blocked by browser, waiting for user click.");
-        });
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-        playAudio();
+function playAudio() {
+    audio.play().then(() => {
+        musicText.innerText = "PLAYING ⚡";
+        musicIcon.classList.add('fa-spin');
+    }).catch((error) => {
+        // Browsers may block autoplay until the visitor presses the music button.
+        musicText.innerText = "PHONK ⚡";
+        musicIcon.classList.remove('fa-spin');
+        console.log("Music needs a button click or the audio link may be unavailable.", error);
     });
+}
 
-    window.addEventListener('click', () => {
-        if (audio.paused) {
-            playAudio();
-        }
-    }, { once: true });
+window.addEventListener('DOMContentLoaded', playAudio);
 
-    function toggleMusic() {
-        if (audio.paused) {
-            playAudio();
-        } else {
-            audio.pause();
-            document.getElementById('musicText').innerText = "PHONK ⚡";
-            document.getElementById('musicIcon').classList.remove('fa-spin');
-        }
+function toggleMusic() {
+    if (audio.paused) {
+        playAudio();
+    } else {
+        audio.pause();
+        musicText.innerText = "PHONK ⚡";
+        musicIcon.classList.remove('fa-spin');
     }
+}
 </script>
 </body>
 </html>
